@@ -7,45 +7,81 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import pandas as pd
+from ultralytics import YOLO
 
-from src.regression_checker import get_baseline, init_db, overall_verdict
+from scripts.run_pipeline import (
+    build_ground_truth,
+    load_ground_truth_map,
+    load_metadata,
+)
+from src.eval_harness import aggregate_bucket_metrics, compute_map_per_bucket
+from src.regression_checker import (
+    compare_against_baseline,
+    get_baseline,
+    init_db,
+    insert_run,
+    overall_verdict,
+)
+from src.test_suite import build_manifest, curate_test_suite, save_manifest
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
+METADATA_CSV = DATA_DIR / "metadata.csv"
+IMAGES_DIR = DATA_DIR / "bdd100k_raw" / "data"
+SAMPLES_JSON = DATA_DIR / "bdd100k_raw" / "samples.json"
+DB_PATH = DATA_DIR / "metrics.db"
+MANIFEST_JSON = DATA_DIR / "test_suite.json"
 
 
 def run_gate(commit_sha: str, output_path: Path) -> dict:
-    """Run the full evaluation pipeline and return gate results.
+    """Run the full evaluation pipeline and return gate results."""
+    metadata = load_metadata()
 
-    This is a placeholder that works with synthetic/empty data until
-    real models and datasets are available.
-    """
-    db_path = Path("data/metrics.db")
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = init_db(db_path)
+    suite = curate_test_suite(metadata, IMAGES_DIR, target_per_bucket=5)
+    manifest = build_manifest(suite)
+    save_manifest(manifest, MANIFEST_JSON)
 
+    gt_map = load_ground_truth_map()
+
+    model = YOLO("yolov8n.pt")
+    image_paths = suite["image_path"].tolist()
+    from scripts.run_pipeline import run_inference
+    predictions = run_inference(model, image_paths)
+
+    gt = build_ground_truth(suite, gt_map)
+    image_metrics = compute_map_per_bucket(predictions, gt)
+    bucket_metrics = aggregate_bucket_metrics(image_metrics, metadata)
+
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = init_db(DB_PATH)
     baseline = get_baseline(conn)
 
-    results = {
+    results = compare_against_baseline(bucket_metrics, baseline)
+    verdict = overall_verdict(results)
+    print(f"Overall verdict: {verdict}")
+
+    for _, row in results.iterrows():
+        insert_run(
+            conn,
+            commit_sha=commit_sha,
+            weather=row["weather"],
+            scene=row["scene"],
+            time_of_day=row["time_of_day"],
+            mean_ap=row["mean_ap"],
+            verdict=row["verdict"],
+        )
+
+    gate_result = {
         "commit_sha": commit_sha,
-        "overall": "pass",
-        "details": [],
+        "overall": verdict,
+        "details": results.to_dict(orient="records"),
     }
 
-    if baseline is not None and not baseline.empty:
-        details_df = baseline[["weather", "scene", "time_of_day", "mean_ap", "verdict"]].copy()
-        details_df["delta_ap"] = 0.0
-        results["details"] = details_df.to_dict(orient="records")
-
-    verdict = overall_verdict(
-        pd.DataFrame(results["details"]) if results["details"]
-        else pd.DataFrame([{"verdict": "pass"}])
-    )
-    results["overall"] = verdict
-
     with open(output_path, "w") as f:
-        json.dump(results, f, indent=2)
+        json.dump(gate_result, f, indent=2)
 
     conn.close()
-    return results
+    return gate_result
 
 
 def main():
