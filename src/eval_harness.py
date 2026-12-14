@@ -102,3 +102,19 @@ def aggregate_bucket_metrics(
         .reset_index(name="mean_ap")
     )
     return bucket_means
+
+
+METRIC_NAME = "mean per-image F1 at IoU 0.5, conf 0.25"
+
+
+def score_scenarios(
+    predictions: list[dict],
+    ground_truth: dict[str, list[dict]],
+    scenario_of: dict[str, str],
+) -> tuple[dict[str, float], dict[str, int]]:
+    """Return the score and image count of every scenario."""
+    gt = [{"name": p["name"], "detections": ground_truth.get(p["name"], [])} for p in predictions]
+    per_image = compute_map_per_bucket(predictions, gt)
+    per_image["scenario"] = per_image["name"].map(scenario_of)
+    grouped = per_image.groupby("scenario")["ap"]
+    return grouped.mean().to_dict(), grouped.size().to_dict()

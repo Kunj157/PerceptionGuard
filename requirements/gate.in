@@ -1,0 +1,9 @@
+# Dependencies of the CI gate (ci/run_gate.py): CPU inference and data download.
+# Lock with: see requirements/README.md
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.*
+torchvision
+ultralytics
+huggingface_hub
+pandas
+pyyaml

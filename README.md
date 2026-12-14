@@ -126,14 +126,14 @@ streamlit run src/dashboard.py
 
 | Phase | Deliverable | Status |
 |-------|------------|--------|
-| 0 | Repo scaffolding & CI skeleton | `main` |
-| 1 | Scenario tagging pipeline | Pending |
-| 2 | Coverage analysis | Pending |
-| 3 | Frozen test suite v1 | Pending |
-| 4 | Model checkpoints (ONNX) | Pending |
-| 5 | Per-scenario eval harness | Pending |
-| 6 | Regression logic + metrics DB | Pending |
-| 7 | CI gate + dashboard | Pending |
+| 0 | Repo scaffolding & CI skeleton | Done |
+| 1 | Scenario tagging pipeline | Done |
+| 2 | Coverage analysis | Done |
+| 3 | Frozen test suite v1 | Done |
+| 4 | Model checkpoints (ONNX) | Partial |
+| 5 | Per-scenario eval harness | Done |
+| 6 | Regression logic + metrics DB | Done |
+| 7 | CI gate + dashboard | Done |
 | 8 | Docker image & first release | Pending |
 
 ## License

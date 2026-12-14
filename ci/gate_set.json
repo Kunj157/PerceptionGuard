@@ -1,0 +1,1411 @@
+{
+ "hf_repo": "dgural/bdd100k",
+ "hf_revision": "c2e7f266756bcd07b87f1a45a35937c8eac20241",
+ "selection": {
+  "min_pool": 200,
+  "per_scenario": 25,
+  "seed": 0
+ },
+ "images": [
+  {
+   "name": "b31c98f7-a342fff6.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "b49944e9-57ac98be.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "b59d9baf-5fe6c3c0.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "b59dd81f-45c8300a.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "b7eb6c3d-e1598570.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "b944121b-910a65e5.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "b9ef58f6-dbfd3b12.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "baa03c1f-82d03594.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "bc230811-8caf576d.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "bcbfab33-5add26c9.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "bd5c34f4-f39f6dfc.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "bdb610dc-15dd7f0f.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "bf66b0b2-63bcf4a9.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "bfaca2bb-30af2110.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c00f8f83-bdd9f783.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c063c188-26f08957.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c1f39934-4b7f4d35.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c5ec1247-80a84ca0.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c5fe7f8b-522055d5.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c6959e96-3e8a0c43.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c8152bfa-d1d0ceac.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c8a830e0-95b22cac.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c9aa50be-9e8cd399.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "c9c778b5-83f9cec1.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "ca656c47-876ad414.jpg",
+   "scenario": "clear/city street/day"
+  },
+  {
+   "name": "b1d10d08-743fd86c.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b251b746-00138418.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b4d9b889-6662ff4a.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b4e3816e-2319f39e.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b54d9c61-18c33e21.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b61d661f-2d7bac86.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b6658d33-fe2d18f8.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b674bc13-f5f68ca6.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b92c0cf0-2f0621ad.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "bc45ad96-42d305c5.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "bded2d56-8641bc0d.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "be39e3ab-8e532208.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "be8962cd-17e6f610.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c0ca172c-5f15e9fb.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c12c6524-ee3ce336.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c1797ffb-1f4c2bc1.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c1a06160-8c102212.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c1c865f7-23381910.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c2ccdd66-f578a841.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c536d061-694537c9.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c6d4654c-caa2d45e.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c7292daf-0761f9c4.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c8618b44-09196f5c.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c8b0bab6-1032cf1e.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "c968f598-7b3b4c6d.jpg",
+   "scenario": "clear/city street/night"
+  },
+  {
+   "name": "b2db41a2-721e0f4e.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "b4f2a76c-3ce3d91e.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "b570f833-3bd87d01.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "b7072ec0-3a3b64a5.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "b7a16331-728c61ea.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "b8677b56-9edba15a.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "baab5a30-8d713374.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "bad909d4-8de038fe.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "baefe65c-bb9793d9.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "bafad57f-2e29ac87.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "bbb1289a-a3fbe37f.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "bcaa771b-a3595511.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "bd5d35a0-1357b0da.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "bd9dbebc-e5756011.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c036f281-0fcdc2ee.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c07733d0-7525eae7.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c0792259-e4b3dbbe.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c0e74e90-15e1888e.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c1da4b69-9de1ea25.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c1fd3aad-0fdb8c7c.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c2bc5a4c-b2bc828b.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c53941d4-889b2e48.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c7b49761-fc7ed898.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c7c5969b-c0899dbc.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "c962949b-dddd40b2.jpg",
+   "scenario": "clear/highway/day"
+  },
+  {
+   "name": "b2dbb793-9f0b2bec.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b407aa58-02233e09.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b46efeed-4e09d4a1.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b4b394c2-148397ab.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b5bfa85b-f1387252.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b674bc13-8a296606.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b8a835db-b2b7aed0.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b94d2c84-bfed761a.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b9eae343-d73328b2.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "be1ed8ce-38edbe34.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c0568203-456be7fe.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c173438f-01b0b013.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c1797ffb-df92d709.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c1d7db26-99ee3075.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c420873f-28164388.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c5343589-b82a2d0b.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c5f4350d-de142038.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c614250f-8197deb8.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c65d48bf-dd2e932b.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c6735e95-d11ae6b2.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c78eafc0-f18ef119.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c8f962d8-1925ff9b.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c97b2568-576a4ba1.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c9c9235f-3d954113.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "c9ead9ee-4ebeef77.jpg",
+   "scenario": "clear/highway/night"
+  },
+  {
+   "name": "b27369f3-9b9598f4.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "b442c34a-6fe5cbba.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "b5022e95-a691dc1c.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "b61f7b3d-1e5fa9ff.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "b7fd2970-d748193c.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "b94f6bc8-32f10d36.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "ba5df354-c3a0694a.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "ba9f6c98-c7216bf4.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "bb725082-6cfb3269.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "bc7a7a1f-dbeb9406.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "bc8e038e-dc636bde.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "be651ffd-0bc74ac7.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "bea4ac92-340863d9.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "beaa0c22-9f7d6767.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "bff7091d-4ea5eb2a.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c090895d-02949f2b.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c1fdd182-0431866d.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c2032247-86ea336e.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c330c787-ae1c841a.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c4f59bdd-11bad1c6.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c53a24f2-a94dfb53.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c8ed3fad-623b1616.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c9240f77-08db8836.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "c9240f77-93292ea6.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "fe1f2409-5b415eb7.jpg",
+   "scenario": "clear/residential/day"
+  },
+  {
+   "name": "b2a60634-0817a6eb.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b310be3f-c5d5e18c.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b350afdd-9c872c22.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b4a240e1-6e3cd8b8.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b5479087-2e92b8f5.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b5479087-b68aa812.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b5a09604-48e9ac41.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b5d63e8d-061c1a6f.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b5d6e647-12d214ab.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b61aec41-95a44c1c.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b7dc9921-b99688d2.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b90d0148-2d15443f.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "bd355fcc-b2b25a24.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "bdb90975-a729ef7b.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c1f5ccf1-3db75c28.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c35c16ba-83fcb452.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c39375fb-4de2d085.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c3df354d-bec42887.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c3ee5975-59bec570.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c4b610ae-4b915923.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c61e0f0d-188e2618.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c68b1d0c-06cda4b9.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c9312bb0-f07bcf18.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c981c004-35dc44b9.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "c994e726-d8b6115b.jpg",
+   "scenario": "clear/residential/night"
+  },
+  {
+   "name": "b3497248-54bbe9be.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b355880f-9131b077.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b3d6c39a-0a14df0d.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b4712ebe-9ecac024.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b4a99fcc-a81c5051.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b4aefa17-2444bcc7.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b59d9baf-e6b58cf2.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b696ed52-a487c213.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b87fe215-0f7b05e0.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b8c2c8e8-bfe9cb41.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b953a340-298cb3fb.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b999b5f5-38c7b100.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "ba73ab52-4980c05c.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "baf29436-f6375fa4.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "bc92a87d-9d40035e.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "be67f423-8aec9ba5.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c0d1a6d9-54ae850d.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c10f0578-c613c144.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c264943c-5e493c9f.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c396e833-a3876e00.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c411687d-24c5fb83.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c51ec845-16754dac.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c5ab4d79-c244d950.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c644bce5-b6465290.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "c8a7a62d-e58e7297.jpg",
+   "scenario": "overcast/city street/day"
+  },
+  {
+   "name": "b251064f-30002542.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "b3c939e3-61fb6427.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "b4dff9f4-bcac8fae.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "b65fadaa-c6abbbaa.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "b84a1117-338ddf33.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "b9e91422-944c7a2f.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "ba467364-d5d97e59.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "ba5c759c-1913a624.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "bae778fd-4cc0d9be.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "bb78624a-098bd29a.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "bc9da78f-b423cd9a.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "be85bd88-d849c034.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c1dbf9f7-0090d73a.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c2a76d08-bba28d34.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c2f25682-59bb9423.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c37388ef-cb776f63.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c488f6a3-cffdf85a.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c4e97226-7be7eef5.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c6758a15-8b8246b8.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c71936fa-e8370814.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c7c5969b-d4264f7e.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c7c5969b-f1bc3e3a.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c9195e43-b2fdd978.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "c9f6b520-523674ac.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "fe189115-c31cac5a.jpg",
+   "scenario": "overcast/highway/day"
+  },
+  {
+   "name": "b1f4491b-33824f31.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "b3d0ccae-26380ab5.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "b5a09604-1a28e788.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "b77c4440-56fe6db9.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "b7a8e795-06d17ead.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "b8f5cc6a-32756cda.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "ba9aff77-5e161292.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "bb99dc60-942f3785.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "bc7bc1e5-2c8a6abe.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "be93769c-354d1d72.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "beb712cc-ee31a67b.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "bfe2b817-f79474a3.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c093f8be-ca74d5ff.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c100db13-6de74f3b.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c146d100-4ee36f35.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c194891d-b4b5d072.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c1ba5ee6-81459f71.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c24bae34-454a0416.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c2f25682-16a2fc3f.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c306771b-67b9007f.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c4cf4c32-e9845a14.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c5e32cf6-7d2e04b4.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c91da210-af3c069e.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c9d7eba9-57de0925.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "c9fc208f-4cf24bbd.jpg",
+   "scenario": "partly cloudy/city street/day"
+  },
+  {
+   "name": "b1ea0ae4-4f770228.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b41d0744-6cabc495.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b42cd355-1ce051b1.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b43eb946-b8bc931c.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b4d0e72d-3b208072.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b6fae313-657598b1.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b7064abc-24deedb3.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b93e2268-394c7031.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "ba7dcfa6-82aaecf5.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "bab26b8d-deaa5510.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "bd937f4d-6c06e8b4.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "be6fd6ac-158f717e.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "beb3d6ea-3a661077.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "bfe98b68-b1125889.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "bff1a1d0-5a57063a.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c0dc5a95-26ea2d7d.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c146d100-cb76d05b.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c2a76d08-8d6ecf47.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c455b31c-12fbb7a9.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c51ec845-99c75a49.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c5588233-76a1ecf3.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c5f27105-45b3e276.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c647174d-4f64af93.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c7b49761-5e5c8c62.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "c9ca4c6c-4c9db372.jpg",
+   "scenario": "partly cloudy/highway/day"
+  },
+  {
+   "name": "b1cac6a7-04e33135.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b266db29-29fa8335.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b3933f83-a32ef4fd.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b403b27c-37cac4b8.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b4863201-6521c146.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b4b7133e-5672ca28.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b71bf87d-528e531c.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b7dbc526-68892204.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "ba01e7b7-4c136c35.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "bbfcd002-f8531a65.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "bc5fa92b-97ad7b5d.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c0e13807-ca0635f0.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c146d100-64e024d1.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c262c510-15478ba1.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c338bae4-6f7b7153.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c4542f68-d3221fd3.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c477c67b-6eb95776.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c56ad92a-35537de6.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c56ad92a-c7ecc589.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c5d864fa-3b452090.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c66c630d-fd7e3bff.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c692ed67-1f8ee968.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c8c6e143-981c8f06.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "c91db2b0-38312b9f.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "ca4071a6-6fa1a1c8.jpg",
+   "scenario": "rainy/city street/day"
+  },
+  {
+   "name": "b25c1103-5da4b435.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b3a84a0f-0fb529e1.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b42b0859-0e5601ac.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b509067e-188e1123.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b5296e2a-25ab57d6.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b678cf28-16eac9dc.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b6d82c09-389f4f78.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b803d91d-64200a2d.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b936e35e-e46a87e6.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b9fde896-2829683e.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "ba5df354-9ff8402c.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "bcaa771b-5ace3b37.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "bd3dc2ff-243f2c63.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "be49ccee-b084e427.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "be769e9f-abea5fd9.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "bf4af26f-44beba25.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c03d7f81-5f0aafb9.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c051661b-c3b862eb.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c06be53b-be47b965.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c3a94f80-a80f1f94.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c4402b90-b65a2393.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c4eb96a1-92fb9d6f.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c55b474f-f39c51a8.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c62dc284-faca580e.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "c7ff2c12-cf77c29d.jpg",
+   "scenario": "snowy/city street/day"
+  },
+  {
+   "name": "b29c5efd-754ba560.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "b39fe3cd-d5fb9508.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "b87a03a9-c9da2b1a.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "b90bcbaa-d26f06dc.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "b931fe93-10ef5680.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "ba7efc39-b198d2da.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "bbd20d96-3f8c363a.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "bd8268a2-a924aa0b.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "bdb56045-34d3f697.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "bdb56045-67e52488.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "bf6315ee-a77e1bb2.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c0d12f7f-b672c821.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c1a5825c-b8528fc1.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c2e3fe05-fa312f4d.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c3812229-47c8e5f2.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c3c78ded-3747f1c4.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c6728701-f427d429.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c71664d9-6ce742a8.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c7284932-c3a7badf.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c72d0482-c226185a.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c7cece6c-805179db.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c8438bd1-fdc959eb.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "c889c950-9604f14d.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "ca28f275-08807c93.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "ca28f275-24384f38.jpg",
+   "scenario": "snowy/city street/night"
+  },
+  {
+   "name": "b1f4491b-9958bd99.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b2e96aa8-3624f23d.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b3159650-0d7fbee8.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b4fce2f5-ffc1247f.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b5b2267c-d3a26985.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b620fed9-6d88be73.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b68445f5-cf8714b0.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b6df605f-acdccf67.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b6e49a81-ca7f9e9d.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "b726c429-299fdd6b.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "bbacbe02-4299b6a9.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "bbc0f7ea-39a32393.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "bc621584-2e17dc3d.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "bc63cae9-937f8e06.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "bc7e7e2c-6388153c.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "be3294d0-a580161f.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "be40bcad-48aead92.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "be56ab92-96e20e29.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "beea0e03-031a65e7.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "bf214d1e-2c30bc7d.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "c01e4610-de557db8.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "c503f2e8-1780553c.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "c665137e-6fffaf45.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "c6758a15-258953c9.jpg",
+   "scenario": "unknown/city street/day"
+  },
+  {
+   "name": "c7f18cae-b15c6e09.jpg",
+   "scenario": "unknown/city street/day"
+  }
+ ]
+}
