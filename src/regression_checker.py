@@ -5,12 +5,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
-import yaml
 
-DEFAULT_THRESHOLDS = {
-    "critical_drop": 0.10,
-    "warning_drop": 0.05,
-}
+from src.gate import CRITICAL_DROP, WARNING_DROP, classify, relative_drop
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
@@ -41,15 +37,32 @@ def insert_run(
     time_of_day: str,
     mean_ap: float,
     verdict: str,
+    timestamp: str | None = None,
 ) -> None:
     """Insert a single scenario bucket result into the runs table."""
-    ts = datetime.now(UTC).isoformat()
+    ts = timestamp or datetime.now(UTC).isoformat()
     conn.execute(
         "INSERT INTO runs (commit_sha, timestamp, weather, scene, time_of_day, mean_ap, verdict) "
         "VALUES (?, ?, ?, ?, ?, ?, ?)",
         (commit_sha, ts, weather, scene, time_of_day, mean_ap, verdict),
     )
     conn.commit()
+
+
+def insert_results(conn: sqlite3.Connection, commit_sha: str, results: pd.DataFrame) -> None:
+    """Store all buckets of one run with one shared timestamp."""
+    ts = datetime.now(UTC).isoformat()
+    for row in results.itertuples():
+        insert_run(
+            conn,
+            commit_sha,
+            str(row.weather),
+            str(row.scene),
+            str(row.time_of_day),
+            float(row.mean_ap),  # type: ignore[arg-type]
+            str(row.verdict),
+            timestamp=ts,
+        )
 
 
 def get_baseline(conn: sqlite3.Connection) -> pd.DataFrame | None:
@@ -64,62 +77,38 @@ def get_baseline(conn: sqlite3.Connection) -> pd.DataFrame | None:
     return df[df["timestamp"] == latest_ts].copy()
 
 
-def load_thresholds(config_path: Path | None = None) -> dict[str, float]:
-    """Load regression thresholds from YAML. Falls back to defaults."""
-    if config_path and config_path.exists():
-        with open(config_path) as f:
-            cfg = yaml.safe_load(f)
-        return cfg.get("regression_thresholds", DEFAULT_THRESHOLDS)
-    return DEFAULT_THRESHOLDS.copy()
-
-
 def compare_against_baseline(
     current: pd.DataFrame,
     baseline: pd.DataFrame | None,
-    thresholds: dict[str, float] | None = None,
+    critical: float = CRITICAL_DROP,
+    warning: float = WARNING_DROP,
 ) -> pd.DataFrame:
-    """Compare current results against baseline and assign verdicts.
+    """Compare current results with the previous run and assign verdicts.
 
-    Args:
-        current: DataFrame with weather, scene, time_of_day, mean_ap.
-        baseline: DataFrame with same columns from a prior run. None = first run.
-        thresholds: dict with 'critical_drop' and 'warning_drop' (fractional).
+    Uses the same rule as the CI gate (src/gate.py): a bucket is critical when
+    its mAP drops 10% or more relative to the baseline, warning at 5%.
+    This is local history only. The CI gate compares with ci/baseline.json.
 
-    Returns:
-        DataFrame with current metrics plus 'delta_ap' and 'verdict' columns.
-        Verdict: 'pass', 'warning', or 'critical'.
+    Returns the current metrics plus 'delta_ap' (baseline - current),
+    'relative_drop' and 'verdict' columns. Buckets without a baseline pass.
     """
-    if thresholds is None:
-        thresholds = load_thresholds()
-
-    critical_drop = thresholds.get("critical_drop", 0.10)
-    warning_drop = thresholds.get("warning_drop", 0.05)
-
     result = current.copy()
     result["delta_ap"] = 0.0
+    result["relative_drop"] = 0.0
     result["verdict"] = "pass"
-
     if baseline is None:
-        result["verdict"] = "pass"
         return result
 
     group_cols = ["weather", "scene", "time_of_day"]
     baseline_map = baseline.set_index(group_cols)["mean_ap"].to_dict()
-
     for idx, row in result.iterrows():
         key = (row["weather"], row["scene"], row["time_of_day"])
-        if key in baseline_map:
-            delta = baseline_map[key] - row["mean_ap"]
-            result.at[idx, "delta_ap"] = delta
-            if delta >= critical_drop:
-                result.at[idx, "verdict"] = "critical"
-            elif delta >= warning_drop:
-                result.at[idx, "verdict"] = "warning"
-            else:
-                result.at[idx, "verdict"] = "pass"
-        else:
-            result.at[idx, "verdict"] = "pass"
-
+        if key not in baseline_map:
+            continue
+        drop = relative_drop(baseline_map[key], row["mean_ap"])
+        result.at[idx, "delta_ap"] = baseline_map[key] - row["mean_ap"]
+        result.at[idx, "relative_drop"] = drop
+        result.at[idx, "verdict"] = classify(drop, critical, warning)
     return result
 
 
