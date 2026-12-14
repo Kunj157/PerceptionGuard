@@ -40,9 +40,11 @@ A regressed run can not become the next baseline by itself.
 The gate writes `overall=<pass|warning|critical|error>` to `$GITHUB_OUTPUT`, a table to the job
 summary, one PR comment that it updates on each push, and a `gate-result` artifact.
 
-Proof run: a commit that halved the inference image size failed the gate with drops of 23% to 48%
-([run](https://github.com/Kunj157/PerceptionGuard/actions/runs/49297578772)). The revert passed
-([run](https://github.com/Kunj157/PerceptionGuard/actions/runs/49298394975)).
+Proof run on the mAP@0.5 baseline: a commit that halved the inference image size failed the gate
+with drops of 32% to 68% in all 14 scenarios
+([run](https://github.com/Kunj157/PerceptionGuard/actions/runs/49306177230)). The revert commit
+after it is the next gate run on the same PR. On an unchanged model, CI reproduces the
+committed baseline with 0.0% drift in every scenario.
 
 ## The metric
 
@@ -117,7 +119,8 @@ healthcheck on `/_stcore/health`.
 | | docker | builds the image, checks the user is not root, waits for `healthy` |
 | `ci-gate.yml` | eval-and-check | the scenario regression gate |
 
-Dependabot proposes weekly updates for pip and GitHub Actions.
+Dependabot proposes weekly updates for pip and GitHub Actions once `.github/dependabot.yml` is on
+`main` (Dependabot reads its config from the default branch).
 
 ## Limits
 
