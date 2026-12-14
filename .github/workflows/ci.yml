@@ -74,3 +74,26 @@ jobs:
             pip-audit -r "$f" --disable-pip --no-deps --progress-spinner off
             echo "::endgroup::"
           done
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t perceptionguard:ci .
+      - name: Check image runs as non-root
+        run: test "$(docker run --rm --entrypoint id perceptionguard:ci -u)" != "0"
+      - name: Start container and wait for healthy
+        run: |
+          docker run -d --name pg --read-only --tmpfs /tmp --tmpfs /home/app -p 8501:8501 perceptionguard:ci
+          for i in $(seq 1 30); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' pg)
+            echo "health: $status"
+            [ "$status" = healthy ] && exit 0
+            sleep 5
+          done
+          docker logs pg
+          exit 1
+      - name: Report image size
+        run: docker image inspect perceptionguard:ci --format 'size={{.Size}}' >> "$GITHUB_STEP_SUMMARY"
