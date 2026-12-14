@@ -35,8 +35,19 @@ def get_coverage_data(data_dir: Path) -> pd.DataFrame:
     return pd.read_csv(coverage_path)
 
 
-def get_stats(runs_df: pd.DataFrame, coverage_df: pd.DataFrame) -> dict:
-    """Compute KPI statistics for the dashboard."""
+VERDICT_ORDER = ("critical", "warning", "pass")
+
+
+def worst_verdict(verdicts: pd.Series) -> str:
+    """Return the most severe verdict in the series, or "unknown"."""
+    present = set(verdicts.astype(str))
+    return next((v for v in VERDICT_ORDER if v in present), "unknown")
+
+
+def get_stats(
+    runs_df: pd.DataFrame, coverage_df: pd.DataFrame, latest_run: pd.DataFrame | None = None
+) -> dict:
+    """Compute KPI statistics for the dashboard from the latest run."""
     if runs_df.empty:
         return {
             "total_images": 0,
@@ -45,22 +56,16 @@ def get_stats(runs_df: pd.DataFrame, coverage_df: pd.DataFrame) -> dict:
             "coverage_gaps": 0,
             "verdict": "unknown",
         }
-    latest_ts = runs_df["timestamp"].iloc[-1]
-    latest = runs_df[runs_df["timestamp"] == latest_ts]
-    n_buckets = len(runs_df.groupby(["weather", "scene", "time_of_day"]))
-    avg_map = float(runs_df["mean_ap"].mean())
-    verdict = str(latest["verdict"].iloc[0]) if "verdict" in latest.columns else "unknown"
-    coverage_gaps = (
-        int(len(coverage_df[coverage_df["status"].isin(["critical", "low"])]))
-        if not coverage_df.empty
-        else 0
-    )
+    latest = latest_run if latest_run is not None else runs_df
+    has_coverage = not coverage_df.empty
     return {
-        "total_images": len(runs_df),
-        "total_buckets": n_buckets,
-        "avg_map": avg_map,
-        "coverage_gaps": coverage_gaps,
-        "verdict": verdict,
+        "total_images": int(coverage_df["count"].sum()) if has_coverage else 0,
+        "total_buckets": len(latest.groupby(["weather", "scene", "time_of_day"])),
+        "avg_map": float(latest["mean_ap"].mean()),
+        "coverage_gaps": (
+            int(coverage_df["status"].isin(["critical", "low"]).sum()) if has_coverage else 0
+        ),
+        "verdict": worst_verdict(latest["verdict"]),
     }
 
 
@@ -87,13 +92,8 @@ def build_accuracy_table(runs_df: pd.DataFrame) -> pd.DataFrame:
     return pivot
 
 
-def build_coverage_heatmap(runs_df: pd.DataFrame) -> pd.DataFrame:
-    """Build a weather x scene matrix of mean AP from the latest run."""
-    if runs_df.empty:
-        return runs_df
-    latest_ts = runs_df["timestamp"].iloc[-1]
-    latest = runs_df[runs_df["timestamp"] == latest_ts]
-    heatmap = latest.pivot_table(
-        index="weather", columns="scene", values="mean_ap", aggfunc="first"
-    )
-    return heatmap
+def build_coverage_heatmap(run_df: pd.DataFrame) -> pd.DataFrame:
+    """Build a weather x scene matrix of mean AP for one run (mean over time of day)."""
+    if run_df.empty:
+        return run_df
+    return run_df.pivot_table(index="weather", columns="scene", values="mean_ap", aggfunc="mean")

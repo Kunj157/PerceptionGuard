@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from src.dashboard import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
+DATA_DIR = Path(os.environ.get("PERCEPTIONGUARD_DATA_DIR", PROJECT_ROOT / "data"))
 DB_PATH = DATA_DIR / "metrics.db"
 
 st.set_page_config(page_title="PerceptionGuard", layout="wide", page_icon="🛡️")
@@ -69,7 +70,7 @@ if runs_df.empty:
     st.stop()
 
 latest_run = get_latest_run(DB_PATH)
-stats = get_stats(runs_df, coverage_df)
+stats = get_stats(runs_df, coverage_df, latest_run)
 
 with st.sidebar:
     st.markdown("# 🛡️ PerceptionGuard")
@@ -106,7 +107,7 @@ if tab == "Overview":
         '<p class="section-header">Coverage Heatmap — mAP by Weather × Scene</p>',
         unsafe_allow_html=True,
     )
-    heatmap = build_coverage_heatmap(runs_df)
+    heatmap = build_coverage_heatmap(latest_run)
     if not heatmap.empty:
         fig_heat = px.imshow(
             heatmap.values,
