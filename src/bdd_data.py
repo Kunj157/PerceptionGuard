@@ -10,9 +10,19 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-BDD_CLASS_MAP = {
-    "bike": 0, "bus": 1, "car": 2, "motor": 3, "person": 4,
-    "rider": 5, "traffic light": 6, "traffic sign": 7, "train": 8, "truck": 9,
+# BDD100K label -> COCO class id, for the classes a COCO-trained model can detect.
+# COCO "person" covers both BDD "pedestrian" and "rider". Labels not listed here
+# ("traffic sign", "trailer", "other vehicle", "other person") are not evaluated.
+BDD_TO_COCO = {
+    "pedestrian": 0,
+    "rider": 0,
+    "bicycle": 1,
+    "car": 2,
+    "motorcycle": 3,
+    "bus": 5,
+    "train": 6,
+    "truck": 7,
+    "traffic light": 9,
 }
 
 _LABEL_RENAMES = {
@@ -46,18 +56,18 @@ def scenario_key(weather: str, scene: str, time_of_day: str) -> str:
 
 
 def sample_ground_truth(sample: dict) -> list[dict]:
-    """Convert one sample's detections into absolute-pixel ground-truth boxes."""
+    """Convert one sample's detections into absolute-pixel boxes with COCO class ids."""
     img_w = sample["metadata"]["width"]
     img_h = sample["metadata"]["height"]
     boxes = []
     for det in sample["detections"]["detections"]:
         label = det["label"]
-        if label not in BDD_CLASS_MAP:
+        if label not in BDD_TO_COCO:
             continue
         x, y, w, h = det["bounding_box"]
         boxes.append(
             {
-                "class_id": BDD_CLASS_MAP[label],
+                "class_id": BDD_TO_COCO[label],
                 "bbox": [x * img_w, y * img_h, (x + w) * img_w, (y + h) * img_h],
             }
         )

@@ -8,9 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
 
-from src.bdd_data import ground_truth_map, load_samples
+from src.bdd_data import ground_truth_map, load_samples, scenario_key
 from src.coverage_analyzer import compute_coverage, coverage_summary, save_coverage_table
-from src.eval_harness import aggregate_bucket_metrics, compute_map_per_bucket
+from src.eval_harness import METRIC_NAME, score_scenarios
 from src.inference import load_model, run_inference
 from src.regression_checker import (
     compare_against_baseline,
@@ -44,14 +44,6 @@ def load_ground_truth_map() -> dict[str, list[dict]]:
     return ground_truth_map(load_samples(SAMPLES_JSON))
 
 
-def build_ground_truth(metadata_df: pd.DataFrame, gt_map: dict) -> list[dict]:
-    gt = []
-    for _, row in metadata_df.iterrows():
-        name = row["name"]
-        gt.append({"name": name, "detections": gt_map.get(name, [])})
-    return gt
-
-
 def main():
     print("=== PerceptionGuard End-to-End Pipeline ===\n")
 
@@ -78,26 +70,31 @@ def main():
     image_paths = suite["image_path"].tolist()
     predictions = run_inference(model, image_paths)
 
-    gt = build_ground_truth(suite, gt_map)
-    total_gt_boxes = sum(len(g["detections"]) for g in gt)
-    print(f"Ground truth: {total_gt_boxes} total boxes across {len(gt)} images")
+    total_gt_boxes = sum(len(gt_map.get(name, [])) for name in suite["name"])
+    print(f"Ground truth: {total_gt_boxes} evaluated boxes across {len(suite)} images")
 
-    image_metrics = compute_map_per_bucket(predictions, gt)
-    bucket_metrics = aggregate_bucket_metrics(image_metrics, metadata)
-    print("\nPer-bucket mAP:")
+    scenario_of = {
+        row.name: scenario_key(row.weather, row.scene, row.time_of_day)
+        for row in suite.itertuples()
+    }
+    scores, _ = score_scenarios(predictions, gt_map, scenario_of, skip_undefined=True)
+    bucket_metrics = pd.DataFrame(
+        [(*key.split("/", 2), value) for key, value in scores.items()],
+        columns=["weather", "scene", "time_of_day", "mean_ap"],
+    )
+    print(f"\nPer-bucket {METRIC_NAME}:")
     print(bucket_metrics.to_string(index=False))
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = init_db(DB_PATH)
     baseline = get_baseline(conn)
 
-    bucket_metrics_renamed = bucket_metrics.rename(columns={"mean_ap": "mean_ap"})
-    if "weather" not in bucket_metrics_renamed.columns:
+    if bucket_metrics.empty:
         print("Warning: no bucket metrics to store")
         conn.close()
         return
 
-    results = compare_against_baseline(bucket_metrics_renamed, baseline)
+    results = compare_against_baseline(bucket_metrics, baseline)
     verdict = overall_verdict(results)
     print(f"\nOverall verdict: {verdict}")
 
