@@ -3,13 +3,7 @@ name: CI Gate
 on:
   pull_request:
     branches: [dev]
-    paths:
-      - "src/**"
-      - "ci/**"
-      - "scripts/**"
-      - "models/**"
-      - "requirements/**"
-      - ".github/workflows/ci-gate.yml"
+    # No paths filter: the gate runs on every PR, so it can be a required check.
   workflow_dispatch:
     inputs:
       update_baseline:
