@@ -36,3 +36,12 @@ def test_gate_set_keeps_only_large_scenarios_and_is_deterministic():
     assert first == second
     assert len(first["images"]) == 4
     assert set(scenario_of(first).values()) == {"clear/highway/day"}
+
+
+def test_labels_map_to_coco_ids_and_unknown_labels_are_dropped():
+    dets = [
+        {"label": label, "bounding_box": [0.1, 0.1, 0.1, 0.1]}
+        for label in ("pedestrian", "rider", "bicycle", "motorcycle", "traffic sign", "trailer")
+    ]
+    ids = [b["class_id"] for b in sample_ground_truth(make_sample("a.jpg", dets=dets))]
+    assert ids == [0, 0, 1, 3]
