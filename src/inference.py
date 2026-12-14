@@ -13,7 +13,8 @@ log = logging.getLogger(__name__)
 
 MODEL_URL = "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt"
 MODEL_SHA256 = "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
-CONF_THRESHOLD = 0.25
+# Keep low-confidence boxes: AP integrates over the whole precision/recall curve.
+CONF_THRESHOLD = 0.001
 IMAGE_SIZE = 640
 
 
