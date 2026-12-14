@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import plotly.express as px
 import streamlit as st
 
-from dashboard import (
+from src.dashboard import (
     build_coverage_heatmap,
     get_bucket_summary,
     get_coverage_data,

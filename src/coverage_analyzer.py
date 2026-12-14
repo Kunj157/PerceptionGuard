@@ -55,7 +55,8 @@ def compute_coverage(df: pd.DataFrame, thresholds: dict[str, int] | None = None)
 
 def coverage_summary(coverage_table: pd.DataFrame) -> dict[str, int]:
     """Return counts of buckets per status."""
-    return coverage_table["status"].value_counts().to_dict()
+    counts = coverage_table["status"].value_counts()
+    return {str(status): int(n) for status, n in counts.items()}
 
 
 def save_coverage_table(table: pd.DataFrame, output_path: Path) -> None:

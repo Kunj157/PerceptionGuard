@@ -1,4 +1,5 @@
 """End-to-end pipeline runner with real BDD100K data."""
+
 from __future__ import annotations
 
 import sys
@@ -29,6 +30,7 @@ SAMPLES_JSON = DATA_DIR / "bdd100k_raw" / "samples.json"
 DB_PATH = DATA_DIR / "metrics.db"
 COVERAGE_CSV = DATA_DIR / "coverage.csv"
 MANIFEST_JSON = DATA_DIR / "test_suite.json"
+
 
 def load_metadata() -> pd.DataFrame:
     df = pd.read_csv(METADATA_CSV)
@@ -74,8 +76,10 @@ def main():
     print(f"Ground truth: {total_gt_boxes} evaluated boxes across {len(suite)} images")
 
     scenario_of = {
-        row.name: scenario_key(row.weather, row.scene, row.time_of_day)
-        for row in suite.itertuples()
+        str(name): scenario_key(str(weather), str(scene), str(tod))
+        for name, weather, scene, tod in zip(
+            suite["name"], suite["weather"], suite["scene"], suite["time_of_day"], strict=True
+        )
     }
     scores, _ = score_scenarios(predictions, gt_map, scenario_of, skip_undefined=True)
     bucket_metrics = pd.DataFrame(
