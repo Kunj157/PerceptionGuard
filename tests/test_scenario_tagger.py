@@ -89,3 +89,14 @@ def test_save_metadata_unsupported_format(tmp_path):
     df = pd.DataFrame()
     with pytest.raises(ValueError, match="Unsupported"):
         save_metadata(df, tmp_path / "meta.txt")
+
+
+def test_bdd_snowy_and_daytime_labels_are_kept(tmp_path):
+    label = {
+        "name": "x",
+        "attributes": {"weather": "snowy", "scene": "highway", "time of day": "daytime"},
+    }
+    (tmp_path / "x.json").write_text(json.dumps(label))
+    df = build_metadata(tmp_path)
+    assert df.iloc[0]["weather"] == "snowy"
+    assert df.iloc[0]["time_of_day"] == "day"
