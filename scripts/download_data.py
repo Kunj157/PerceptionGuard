@@ -36,7 +36,9 @@ log = logging.getLogger("download_data")
 
 def download(patterns: list[str]) -> None:
     from huggingface_hub import snapshot_download
+    from huggingface_hub.utils import disable_progress_bars
 
+    disable_progress_bars()
     snapshot_download(
         repo_id=HF_REPO,
         repo_type="dataset",
@@ -84,7 +86,8 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Only report what is on disk")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    for noisy in ("httpx", "httpx2", "huggingface_hub"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
 
     if args.check:
         return 0 if check() else 1
