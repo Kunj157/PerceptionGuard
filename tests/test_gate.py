@@ -29,8 +29,14 @@ def test_relative_drop_uses_floor_for_tiny_baselines():
 
 @pytest.mark.parametrize(
     ("drop", "verdict"),
-    [(0.10, "critical"), (0.25, "critical"), (0.0999, "warning"), (0.05, "warning"),
-     (0.0499, "pass"), (-0.3, "pass")],
+    [
+        (0.10, "critical"),
+        (0.25, "critical"),
+        (0.0999, "warning"),
+        (0.05, "warning"),
+        (0.0499, "pass"),
+        (-0.3, "pass"),
+    ],
 )
 def test_classify_thresholds(drop, verdict):
     assert classify(drop) == verdict

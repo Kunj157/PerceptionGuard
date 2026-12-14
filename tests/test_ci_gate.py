@@ -16,8 +16,9 @@ def gate_env(tmp_path, monkeypatch):
     baseline_path = tmp_path / "baseline.json"
     fingerprint = {"metric": "m", "gate_set_sha256": "g", "model_sha256": "w"}
     baseline_path.write_text(
-        json.dumps(build_baseline(BASELINE_SCORES, {k: 25 for k in BASELINE_SCORES},
-                                  fingerprint, "base"))
+        json.dumps(
+            build_baseline(BASELINE_SCORES, {k: 25 for k in BASELINE_SCORES}, fingerprint, "base")
+        )
     )
     monkeypatch.setattr(run_gate, "BASELINE", baseline_path)
     monkeypatch.setattr(run_gate, "fingerprint", lambda: fingerprint)
@@ -28,9 +29,7 @@ def gate_env(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary.md"))
 
     def run(scores):
-        monkeypatch.setattr(
-            run_gate, "evaluate", lambda _: (scores, {k: 25 for k in scores})
-        )
+        monkeypatch.setattr(run_gate, "evaluate", lambda _: (scores, {k: 25 for k in scores}))
         output = tmp_path / "result.json"
         code = run_gate.main(["--commit-sha", "abc123", "--output", str(output)])
         result = json.loads(output.read_text()) if output.exists() else None

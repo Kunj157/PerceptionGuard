@@ -1,9 +1,30 @@
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "W"]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, bandit (security)
+select = ["E", "F", "I", "W", "B", "UP", "S"]
+# S311: random is used for reproducible sampling, never for security.
+ignore = ["S311"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "ci", "scripts"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["ultralytics.*", "plotly.*", "pycocotools.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["src", "ci"]
+omit = ["src/app.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,4 @@
+# Runtime of the Streamlit dashboard (src/app.py). Used by the Docker image.
+streamlit
+plotly
+pandas

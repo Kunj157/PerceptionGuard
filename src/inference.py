@@ -50,7 +50,7 @@ def run_inference(
     for start in range(0, len(image_paths), batch_size):
         batch = image_paths[start : start + batch_size]
         results = model.predict(source=batch, imgsz=IMAGE_SIZE, conf=conf, verbose=False)
-        for img_path, result in zip(batch, results):
+        for img_path, result in zip(batch, results, strict=True):
             detections = [
                 {
                     "class_id": int(box.cls[0]),

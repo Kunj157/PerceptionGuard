@@ -54,10 +54,12 @@ def test_ap_half_recall():
 
 def test_map_ignores_classes_without_ground_truth():
     gt = {"a.jpg": [{"class_id": 2, "bbox": box(0, 0, 10, 10)}]}
-    preds = {"a.jpg": [
-        {"class_id": 2, "confidence": 0.9, "bbox": box(0, 0, 10, 10)},
-        {"class_id": 0, "confidence": 0.8, "bbox": box(50, 50, 60, 60)},
-    ]}
+    preds = {
+        "a.jpg": [
+            {"class_id": 2, "confidence": 0.9, "bbox": box(0, 0, 10, 10)},
+            {"class_id": 0, "confidence": 0.8, "bbox": box(50, 50, 60, 60)},
+        ]
+    }
     assert mean_average_precision(preds, gt, ["a.jpg"]) == pytest.approx(1.0)
     aps = per_class_ap(preds, gt, ["a.jpg"])
     assert math.isnan(aps[0]) and aps[2] == pytest.approx(1.0)
@@ -69,8 +71,10 @@ def test_score_scenarios_groups_images():
         "b.jpg": [{"class_id": 2, "bbox": box(0, 0, 10, 10)}],
     }
     preds = [
-        {"name": "a.jpg", "detections": [
-            {"class_id": 2, "confidence": 0.9, "bbox": box(0, 0, 10, 10)}]},
+        {
+            "name": "a.jpg",
+            "detections": [{"class_id": 2, "confidence": 0.9, "bbox": box(0, 0, 10, 10)}],
+        },
         {"name": "b.jpg", "detections": []},
     ]
     scores, counts = score_scenarios(preds, gt, {"a.jpg": "s1", "b.jpg": "s2"})
@@ -102,18 +106,22 @@ def random_dataset(seed, n_images=40):
             gt[name].append({"class_id": cls, "bbox": box(x, y, x + w, y + h)})
             for _ in range(rng.choice([0, 1, 1, 1, 2])):  # miss, hit, duplicate
                 j = lambda s: rng.gauss(0, s * 0.15)  # noqa: E731
-                preds[name].append({
-                    "class_id": cls if rng.random() > 0.1 else rng.choice(classes),
-                    "confidence": round(rng.random(), 4),
-                    "bbox": box(x + j(w), y + j(h), x + w + j(w), y + h + j(h)),
-                })
+                preds[name].append(
+                    {
+                        "class_id": cls if rng.random() > 0.1 else rng.choice(classes),
+                        "confidence": round(rng.random(), 4),
+                        "bbox": box(x + j(w), y + j(h), x + w + j(w), y + h + j(h)),
+                    }
+                )
         for _ in range(rng.randint(0, 4)):  # pure false positives
             x, y = rng.uniform(0, 600), rng.uniform(0, 300)
-            preds[name].append({
-                "class_id": rng.choice(classes),
-                "confidence": round(rng.random(), 4),
-                "bbox": box(x, y, x + rng.uniform(5, 80), y + rng.uniform(5, 80)),
-            })
+            preds[name].append(
+                {
+                    "class_id": rng.choice(classes),
+                    "confidence": round(rng.random(), 4),
+                    "bbox": box(x, y, x + rng.uniform(5, 80), y + rng.uniform(5, 80)),
+                }
+            )
     return gt, preds
 
 
@@ -127,21 +135,31 @@ def pycocotools_map50(gt, preds):
         images.append({"id": img_id, "width": 1000, "height": 1000})
         for g in gt[name]:
             x1, y1, x2, y2 = g["bbox"]
-            annotations.append({
-                "id": len(annotations) + 1, "image_id": img_id, "category_id": g["class_id"],
-                "bbox": [x1, y1, x2 - x1, y2 - y1], "area": (x2 - x1) * (y2 - y1),
-                "iscrowd": 0,
-            })
+            annotations.append(
+                {
+                    "id": len(annotations) + 1,
+                    "image_id": img_id,
+                    "category_id": g["class_id"],
+                    "bbox": [x1, y1, x2 - x1, y2 - y1],
+                    "area": (x2 - x1) * (y2 - y1),
+                    "iscrowd": 0,
+                }
+            )
         for p in preds[name]:
             x1, y1, x2, y2 = p["bbox"]
-            results.append({
-                "image_id": img_id, "category_id": p["class_id"],
-                "bbox": [x1, y1, x2 - x1, y2 - y1], "score": p["confidence"],
-            })
+            results.append(
+                {
+                    "image_id": img_id,
+                    "category_id": p["class_id"],
+                    "bbox": [x1, y1, x2 - x1, y2 - y1],
+                    "score": p["confidence"],
+                }
+            )
     with contextlib.redirect_stdout(io.StringIO()):
         coco_gt = COCO()
         coco_gt.dataset = {
-            "images": images, "annotations": annotations,
+            "images": images,
+            "annotations": annotations,
             "categories": [{"id": c} for c in EVAL_CLASSES],
         }
         coco_gt.createIndex()

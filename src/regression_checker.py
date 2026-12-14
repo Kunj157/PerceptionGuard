@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -43,7 +43,7 @@ def insert_run(
     verdict: str,
 ) -> None:
     """Insert a single scenario bucket result into the runs table."""
-    ts = datetime.now(timezone.utc).isoformat()
+    ts = datetime.now(UTC).isoformat()
     conn.execute(
         "INSERT INTO runs (commit_sha, timestamp, weather, scene, time_of_day, mean_ap, verdict) "
         "VALUES (?, ?, ?, ?, ?, ?, ?)",
