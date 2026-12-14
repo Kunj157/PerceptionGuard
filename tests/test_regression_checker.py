@@ -21,9 +21,7 @@ def _make_results(ap_map: dict[tuple, float]) -> pd.DataFrame:
 
 def test_init_db_creates_table(tmp_path):
     conn = init_db(tmp_path / "test.db")
-    tables = conn.execute(
-        "SELECT name FROM sqlite_master WHERE type='table'"
-    ).fetchall()
+    tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
     conn.close()
     assert ("runs",) in tables
 

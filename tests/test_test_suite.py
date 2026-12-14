@@ -12,12 +12,14 @@ def _make_metadata(n_per_bucket: int = 5) -> pd.DataFrame:
         for scene in ["highway", "city street"]:
             for time_of_day in ["day", "night"]:
                 for i in range(n_per_bucket):
-                    records.append({
-                        "name": f"{weather}_{scene}_{time_of_day}_{i}.jpg",
-                        "weather": weather,
-                        "scene": scene,
-                        "time_of_day": time_of_day,
-                    })
+                    records.append(
+                        {
+                            "name": f"{weather}_{scene}_{time_of_day}_{i}.jpg",
+                            "weather": weather,
+                            "scene": scene,
+                            "time_of_day": time_of_day,
+                        }
+                    )
     return pd.DataFrame(records)
 
 
@@ -32,13 +34,16 @@ def test_curate_test_suite_balances_buckets(tmp_path):
 
 
 def test_curate_test_suite_includes_small_buckets():
-    df = pd.DataFrame([
-        {"name": "a.jpg", "weather": "foggy", "scene": "tunnel", "time_of_day": "night"},
-        {"name": "b.jpg", "weather": "clear", "scene": "highway", "time_of_day": "day"},
-    ] + [
-        {"name": f"c_{i}.jpg", "weather": "clear", "scene": "highway", "time_of_day": "day"}
-        for i in range(30)
-    ])
+    df = pd.DataFrame(
+        [
+            {"name": "a.jpg", "weather": "foggy", "scene": "tunnel", "time_of_day": "night"},
+            {"name": "b.jpg", "weather": "clear", "scene": "highway", "time_of_day": "day"},
+        ]
+        + [
+            {"name": f"c_{i}.jpg", "weather": "clear", "scene": "highway", "time_of_day": "day"}
+            for i in range(30)
+        ]
+    )
     suite = curate_test_suite(df, Path("."), target_per_bucket=5)
     foggy_count = len(suite[suite["weather"] == "foggy"])
     assert foggy_count == 1
