@@ -1,17 +1,17 @@
 """End-to-end pipeline runner with real BDD100K data."""
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
-from ultralytics import YOLO
 
+from src.bdd_data import ground_truth_map, load_samples
 from src.coverage_analyzer import compute_coverage, coverage_summary, save_coverage_table
 from src.eval_harness import aggregate_bucket_metrics, compute_map_per_bucket
+from src.inference import load_model, run_inference
 from src.regression_checker import (
     compare_against_baseline,
     get_baseline,
@@ -30,12 +30,6 @@ DB_PATH = DATA_DIR / "metrics.db"
 COVERAGE_CSV = DATA_DIR / "coverage.csv"
 MANIFEST_JSON = DATA_DIR / "test_suite.json"
 
-BDD_CLASS_MAP = {
-    "bike": 0, "bus": 1, "car": 2, "motor": 3, "person": 4,
-    "rider": 5, "traffic light": 6, "traffic sign": 7, "train": 8, "truck": 9,
-}
-
-
 def load_metadata() -> pd.DataFrame:
     df = pd.read_csv(METADATA_CSV)
     df = df.rename(columns={"filename": "name", "timeofday": "time_of_day"})
@@ -47,44 +41,7 @@ def load_metadata() -> pd.DataFrame:
 
 
 def load_ground_truth_map() -> dict[str, list[dict]]:
-    with open(SAMPLES_JSON) as f:
-        data = json.load(f)
-    gt_map = {}
-    for s in data["samples"]:
-        fname = Path(s["filepath"]).name
-        dets = []
-        for d in s["detections"]["detections"]:
-            label = d["label"]
-            if label not in BDD_CLASS_MAP:
-                continue
-            x, y, w, h = d["bounding_box"]
-            img_w = s["metadata"]["width"]
-            img_h = s["metadata"]["height"]
-            x1 = x * img_w
-            y1 = y * img_h
-            x2 = (x + w) * img_w
-            y2 = (y + h) * img_h
-            dets.append({"class_id": BDD_CLASS_MAP[label], "bbox": [x1, y1, x2, y2]})
-        gt_map[fname] = dets
-    return gt_map
-
-
-def run_inference(model: YOLO, image_paths: list[str]) -> list[dict]:
-    results = model.predict(source=image_paths, imgsz=640, conf=0.25, verbose=False)
-    preds = []
-    for img_path, result in zip(image_paths, results):
-        detections = []
-        for box in result.boxes:
-            cls_id = int(box.cls[0])
-            conf = float(box.conf[0])
-            xyxy = box.xyxy[0].tolist()
-            detections.append({"class_id": cls_id, "confidence": conf, "bbox": xyxy})
-        preds.append({
-            "name": Path(img_path).name,
-            "image_path": img_path,
-            "detections": detections,
-        })
-    return preds
+    return ground_truth_map(load_samples(SAMPLES_JSON))
 
 
 def build_ground_truth(metadata_df: pd.DataFrame, gt_map: dict) -> list[dict]:
@@ -115,7 +72,7 @@ def main():
     print(f"Loaded ground truth for {len(gt_map)} images")
 
     print("\nLoading YOLOv8n model...")
-    model = YOLO("yolov8n.pt")
+    model = load_model(DATA_DIR / "yolov8n.pt")
 
     print(f"Running inference on {len(suite)} images...")
     image_paths = suite["image_path"].tolist()
