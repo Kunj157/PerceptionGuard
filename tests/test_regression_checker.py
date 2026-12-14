@@ -1,12 +1,11 @@
 import pandas as pd
-import yaml
 
 from src.regression_checker import (
     compare_against_baseline,
     get_baseline,
     init_db,
+    insert_results,
     insert_run,
-    load_thresholds,
     overall_verdict,
 )
 
@@ -21,9 +20,7 @@ def _make_results(ap_map: dict[tuple, float]) -> pd.DataFrame:
 
 def test_init_db_creates_table(tmp_path):
     conn = init_db(tmp_path / "test.db")
-    tables = conn.execute(
-        "SELECT name FROM sqlite_master WHERE type='table'"
-    ).fetchall()
+    tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
     conn.close()
     assert ("runs",) in tables
 
@@ -96,15 +93,20 @@ def test_overall_verdict_critical():
     assert overall_verdict(df) == "critical"
 
 
-def test_load_thresholds_default():
-    t = load_thresholds()
-    assert t["critical_drop"] == 0.10
-    assert t["warning_drop"] == 0.05
+def test_insert_results_shares_one_timestamp_so_baseline_has_all_buckets(tmp_path):
+    conn = init_db(tmp_path / "test.db")
+    results = _make_results({("clear", "highway", "day"): 0.5, ("rainy", "highway", "night"): 0.3})
+    results["verdict"] = "pass"
+    insert_results(conn, "abc", results)
+    baseline = get_baseline(conn)
+    conn.close()
+    assert baseline is not None and len(baseline) == 2
 
 
-def test_load_thresholds_from_yaml(tmp_path):
-    cfg = {"regression_thresholds": {"critical_drop": 0.20, "warning_drop": 0.10}}
-    f = tmp_path / "config.yaml"
-    f.write_text(yaml.dump(cfg))
-    t = load_thresholds(f)
-    assert t["critical_drop"] == 0.20
+def test_compare_uses_relative_drop_like_the_gate():
+    # 0.20 -> 0.18 is only 0.02 absolute but a 10% relative drop
+    current = _make_results({("clear", "highway", "day"): 0.18})
+    baseline = _make_results({("clear", "highway", "day"): 0.20})
+    result = compare_against_baseline(current, baseline)
+    assert result.iloc[0]["verdict"] == "critical"
+    assert abs(result.iloc[0]["relative_drop"] - 0.10) < 1e-9

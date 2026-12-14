@@ -1,141 +1,140 @@
 # PerceptionGuard
 
-CI-gated regression testing for perception models. Flags safety-relevant scenario coverage gaps and blocks deployment on category-level accuracy drops.
+Scenario-level regression gate for an object detection model. Every pull request into `dev`
+runs YOLOv8n on a fixed BDD100K test set, computes mAP@0.5 per driving scenario
+(weather / scene / time of day) and fails the build when any scenario drops 10% or more
+below a committed baseline.
 
-## Overview
+## What it does
 
-PerceptionGuard validates perception model reliability before deployment by correlating prediction accuracy with environmental conditions. It uses scenario-aware evaluation to detect when a model degrades in specific real-world contexts — rain, night, intersections — rather than relying on aggregate metrics alone.
+| Part | File | What it does |
+|---|---|---|
+| Gate test set | `ci/gate_set.json` | 350 image names: 25 images for each of the 14 scenarios that have at least 200 images in the mirror. Pins a revision of the public `dgural/bdd100k` mirror on Hugging Face. |
+| Baseline | `ci/baseline.json` | mAP@0.5 per scenario, plus the metric name, the gate set hash and the model hash. |
+| Gate runner | `ci/run_gate.py` | Downloads the gate set, runs inference, scores each scenario, compares with the baseline. |
+| Decision rule | `src/gate.py` | Relative drop per scenario, verdicts, exit codes. |
+| Metric | `src/eval_harness.py` | COCO-style mAP@0.5, checked against pycocotools. |
+| Inference | `src/inference.py` | YOLOv8n (PyTorch, CPU) through `ultralytics`. Weights from a fixed URL, SHA-256 checked. |
+| Local pipeline | `scripts/run_pipeline.py` | Coverage table, test suite, inference and history in `data/metrics.db` on locally downloaded data. |
+| Dashboard | `src/app.py` | Streamlit app that reads `data/metrics.db` and `data/coverage.csv`. |
 
-## Architecture
+## The gate rule
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        CI Pipeline                              │
-│                                                                 │
-│  ┌──────────┐   ┌───────────┐   ┌──────────┐   ┌───────────┐  │
-│  │ Scenario  │──▶│  Coverage  │──▶│  Eval    │──▶│ Regression│  │
-│  │  Tagger   │   │  Analyzer  │   │  Harness │   │  Checker  │  │
-│  └──────────┘   └───────────┘   └──────────┘   └───────────┘  │
-│       │               │               │               │         │
-│       ▼               ▼               ▼               ▼         │
-│  ┌──────────┐   ┌───────────┐   ┌──────────┐   ┌───────────┐  │
-│  │ BDD100K  │   │ Coverage  │   │  Per-    │   │  SQLite   │  │
-│  │ Metadata │   │   Report  │   │Scenario  │   │  Metrics  │  │
-│  └──────────┘   └───────────┘   │  mAP     │   │    DB     │  │
-│                                  └──────────┘   └───────────┘  │
-│                                        │                        │
-│                                        ▼                        │
-│                               ┌──────────────┐                  │
-│                               │  Dashboard   │                  │
-│                               │ (Streamlit)  │                  │
-│                               └──────────────┘                  │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-## Pipeline Components
-
-| # | Component | Description |
-|---|-----------|-------------|
-| 1 | **Scenario Tagger** | Parses BDD100K weather/scene/time-of-day attributes into a structured metadata table. |
-| 2 | **Coverage Analyzer** | Computes per-scenario sample counts and flags critical gaps in dataset coverage. |
-| 3 | **Test Suite Curator** | Freezes a balanced ~500-image regression test suite across scenario buckets with JSON manifest. |
-| 4 | **Eval Harness** | Runs ONNX models via OpenVINO and computes per-scenario mAP metrics. |
-| 5 | **Regression Checker** | Compares per-category mAP against baseline thresholds and stores results in SQLite. |
-| 6 | **CI Gate** | GitHub Actions workflow that runs the full eval pipeline on PR and blocks merge on regressions. |
-| 7 | **Dashboard** | Streamlit app for accuracy-by-scenario trends and coverage heatmaps. |
-
-## Tech Stack
-
-- **Models:** YOLOv8n (exported to ONNX)
-- **Inference:** OpenVINO (CPU)
-- **Data:** BDD100K, pandas, SQLite
-- **CI/CD:** GitHub Actions, Docker
-- **Dashboard:** Streamlit
-
-## Project Structure
+For every scenario in the baseline:
 
 ```
-PerceptionGuard/
-├── src/                    # Application source code
-├── tests/                  # Unit tests
-├── ci/                     # CI workflow configs
-├── data/                   # Datasets (gitignored)
-├── models/                 # Model weights (gitignored)
-├── docs/                   # Local-only documentation (gitignored)
-├── AGENTS.md               # Coding conventions & workflow
-├── implementation-plan.md  # Phased development plan
-├── LICENSE                 # MIT
-└── README.md
+relative_drop = (baseline - current) / max(baseline, 0.05)
 ```
 
-## Getting Started
+- `relative_drop >= 0.10`: **critical**. The job fails (exit code 1).
+- `relative_drop >= 0.05`: warning. The job passes and the PR comment shows it.
+- A scenario in the baseline but missing from the run, missing data, or a baseline made for another
+  metric, gate set or model: error. The job fails (exit code 2).
 
-### Prerequisites
+The `0.05` floor keeps the ratio stable for scenarios with a score close to zero.
 
-- Python 3.10+
-- [OpenVINO Runtime](https://docs.openvino.ai/latest/openvino_install_install_bibles/Installer.html)
-- GitHub account (for CI/CD)
+The baseline is a file in the repository. It changes only when someone runs
+`python ci/run_gate.py --update-baseline` and commits the result in a reviewed PR.
+A regressed run can not become the next baseline by itself.
 
-### Installation
+The gate writes `overall=<pass|warning|critical|error>` to `$GITHUB_OUTPUT`, a table to the job
+summary, one PR comment that it updates on each push, and a `gate-result` artifact.
+
+Proof run on the mAP@0.5 baseline: a commit that halved the inference image size failed the gate
+with drops of 32% to 68% in all 14 scenarios
+([run](https://github.com/Kunj157/PerceptionGuard/actions/runs/49306177230)). The revert commit
+after it is the next gate run on the same PR. On an unchanged model, CI reproduces the
+committed baseline with 0.0% drift in every scenario.
+
+## The metric
+
+mAP@0.5 per scenario, the same protocol as pycocotools at one IoU threshold:
+
+1. Per image and class: sort detections by confidence, keep the top 100.
+2. Greedy matching: a detection is a true positive if its best unmatched ground-truth box has IoU >= 0.5.
+3. Pool the detections of all images of the scenario and build the precision/recall curve.
+4. Sample the interpolated precision at 101 recall points. AP is their mean.
+5. mAP is the mean AP over the classes that have ground truth in the scenario.
+
+Classes: the 8 COCO classes that also exist in BDD100K (person, bicycle, car, motorcycle, bus,
+train, truck, traffic light). BDD `pedestrian` and `rider` both count as COCO `person`.
+BDD `traffic sign` has no COCO class and is not evaluated. Inference keeps boxes down to
+confidence 0.001.
+
+`tests/test_eval_harness.py` compares the result with `pycocotools.COCOeval` on random data.
+On the real gate set the two agree to 1e-16 for every scenario.
+
+Current baseline: mAP@0.5 from 0.150 (clear / highway / night) to 0.426
+(partly cloudy / city street / day). These are zero-shot numbers of a COCO model on BDD100K.
+
+## Data and licence
+
+BDD100K images and labels are not in this repository. CI and the scripts download them at run
+time from the public Hugging Face mirror `dgural/bdd100k` at a pinned revision. The BDD100K
+dataset has its own licence, separate from the BSD licence of its code; check it before any use
+beyond research. Do not commit images or labels. Only image names and derived scores are
+committed.
+
+## Getting started
+
+Python 3.11. Dependencies are locked with hashes in `requirements/` (see `requirements/README.md`).
 
 ```bash
 git clone git@github.com:Kunj157/PerceptionGuard.git
 cd PerceptionGuard
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+python -m venv .venv && source .venv/bin/activate
+
+# tests, lint, type checks (no torch needed)
+pip install --require-hashes -r requirements/dev.txt
+pytest
+ruff check . && ruff format --check . && mypy
+
+# run the gate locally (CPU torch, about 3 minutes)
+pip install --require-hashes -r requirements/gate.txt
+python ci/run_gate.py
+
+# local pipeline and dashboard
+python scripts/download_data.py --max-images 1500
+python scripts/run_pipeline.py
+streamlit run src/app.py
 ```
 
-### Running Locally
+### Docker (dashboard only)
 
 ```bash
-# Run scenario tagging pipeline
-python -m src.scenario_tagger
-
-# Run coverage analysis
-python -m src.coverage_analyzer
-
-# Run evaluation harness
-python -m src.eval_harness
-
-# Launch dashboard
-streamlit run src/dashboard.py
+docker build -t perceptionguard .
+docker run -p 8501:8501 -v "$PWD/data:/app/data:ro" perceptionguard
 ```
 
-## Development Workflow
+The image contains the dashboard and its dependencies only. It runs as a non-root user and has a
+healthcheck on `/_stcore/health`.
 
-1. Open a GitHub issue for the task.
-2. Branch from `dev`: `feature/<issue#>-<short-desc>` or `bugfix/<issue#>-<short-desc>`.
-3. Commit sequentially with small, single-purpose messages.
-4. Open a PR into `dev`, linking the issue (`Closes #n`).
-5. After `dev` is green, PR `dev` → `main`. CI tags the release.
-6. CD deploys from the `main` release.
+## CI
 
-### Branch Strategy
+| Workflow | Job | Checks |
+|---|---|---|
+| `ci.yml` | lint | `ruff check` (incl. bugbear and bandit rules), `ruff format --check`, `mypy` |
+| | test | `pytest` with coverage, fails under 80% |
+| | security | gitleaks on the full git history, pip-audit on the three lock files |
+| | docker | builds the image, checks the user is not root, waits for `healthy` |
+| `ci-gate.yml` | eval-and-check | the scenario regression gate |
 
-| Branch | Purpose |
-|--------|---------|
-| `main` | Releases only. Protected. |
-| `dev` | Integration branch. Default. |
-| `feature/*` | Feature development. |
-| `bugfix/*` | Bug fixes. |
+Dependabot proposes weekly updates for pip and GitHub Actions once `.github/dependabot.yml` is on
+`main` (Dependabot reads its config from the default branch).
 
-**Never commit directly to `main` or `dev`.**
+## Limits
 
-## Roadmap
+- The gate uses 25 images per scenario. That is enough to catch large regressions, not small ones.
+- Only 14 scenarios are gated. Rare scenarios (fog, tunnel, parking lot) have too few images in the
+  mirror.
+- The model is the stock COCO YOLOv8n. There is no training, ONNX export or OpenVINO in the code.
+- pip-audit can not check the CPU builds of torch and torchvision (they are not on PyPI).
 
-| Phase | Deliverable | Status |
-|-------|------------|--------|
-| 0 | Repo scaffolding & CI skeleton | `main` |
-| 1 | Scenario tagging pipeline | Pending |
-| 2 | Coverage analysis | Pending |
-| 3 | Frozen test suite v1 | Pending |
-| 4 | Model checkpoints (ONNX) | Pending |
-| 5 | Per-scenario eval harness | Pending |
-| 6 | Regression logic + metrics DB | Pending |
-| 7 | CI gate + dashboard | Pending |
-| 8 | Docker image & first release | Pending |
+## Development workflow
+
+See `AGENTS.md`. Open an issue, branch from `dev`, open a PR into `dev`. Merge only with green CI.
+`main` is for releases.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License for the code. See [LICENSE](LICENSE). BDD100K has its own licence (see above).

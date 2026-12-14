@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "metric": "mAP@0.5 (COCO 101-point), 8 COCO classes shared with BDD100K",
+  "gate_set_sha256": "c6368b4e4a074e5fdde55d5f8a5b3a51b8f19dd48385c5c77eda296e52b3f891",
+  "model_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "created_from_commit": "local",
+  "scenarios": {
+    "clear/city street/day": {
+      "score": 0.277975,
+      "images": 25
+    },
+    "clear/city street/night": {
+      "score": 0.241491,
+      "images": 25
+    },
+    "clear/highway/day": {
+      "score": 0.294237,
+      "images": 25
+    },
+    "clear/highway/night": {
+      "score": 0.150071,
+      "images": 25
+    },
+    "clear/residential/day": {
+      "score": 0.234069,
+      "images": 25
+    },
+    "clear/residential/night": {
+      "score": 0.248885,
+      "images": 25
+    },
+    "overcast/city street/day": {
+      "score": 0.290305,
+      "images": 25
+    },
+    "overcast/highway/day": {
+      "score": 0.257573,
+      "images": 25
+    },
+    "partly cloudy/city street/day": {
+      "score": 0.425842,
+      "images": 25
+    },
+    "partly cloudy/highway/day": {
+      "score": 0.246282,
+      "images": 25
+    },
+    "rainy/city street/day": {
+      "score": 0.301525,
+      "images": 25
+    },
+    "snowy/city street/day": {
+      "score": 0.353062,
+      "images": 25
+    },
+    "snowy/city street/night": {
+      "score": 0.208365,
+      "images": 25
+    },
+    "unknown/city street/day": {
+      "score": 0.40581,
+      "images": 25
+    }
+  }
+}

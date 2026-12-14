@@ -12,6 +12,7 @@ VALID_WEATHER = {
     "foggy",
     "partly cloudy",
     "clear",
+    "snowy",
     "unknown",
 }
 
@@ -41,11 +42,13 @@ def parse_label_file(path: Path) -> dict:
         data = json.load(f)
 
     attrs = data.get("attributes", {})
+    time_of_day = attrs.get("time of day", "unknown")
     return {
         "name": data.get("name", path.stem),
         "weather": attrs.get("weather", "unknown"),
         "scene": attrs.get("scene", "unknown"),
-        "time_of_day": attrs.get("time of day", "unknown"),
+        # BDD100K labels use "daytime"; the rest of the pipeline uses "day".
+        "time_of_day": {"daytime": "day"}.get(time_of_day, time_of_day),
     }
 
 

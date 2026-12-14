@@ -11,11 +11,10 @@ def _make_metadata(records: list[dict]) -> pd.DataFrame:
 
 
 def test_compute_coverage_basic():
-    df = _make_metadata([
-        {"weather": "clear", "scene": "highway", "time_of_day": "day"} for _ in range(20)
-    ] + [
-        {"weather": "rainy", "scene": "city street", "time_of_day": "night"} for _ in range(5)
-    ])
+    df = _make_metadata(
+        [{"weather": "clear", "scene": "highway", "time_of_day": "day"} for _ in range(20)]
+        + [{"weather": "rainy", "scene": "city street", "time_of_day": "night"} for _ in range(5)]
+    )
     table = compute_coverage(df)
     assert len(table) == 2
     assert set(table.columns) == {"weather", "scene", "time_of_day", "count", "status"}
@@ -44,19 +43,20 @@ def test_compute_coverage_empty_dataframe():
 
 
 def test_compute_coverage_custom_thresholds():
-    df = _make_metadata([
-        {"weather": "clear", "scene": "highway", "time_of_day": "day"} for _ in range(50)
-    ])
+    df = _make_metadata(
+        [{"weather": "clear", "scene": "highway", "time_of_day": "day"} for _ in range(50)]
+    )
     table = compute_coverage(df, thresholds={"critical": 0, "low": 100})
     assert table.iloc[0]["status"] == "low"
 
 
 def test_coverage_summary():
-    df = _make_metadata([
-        {"weather": "clear", "scene": "highway", "time_of_day": "day"} for _ in range(20)
-    ] + [
-        {"weather": "foggy", "scene": "tunnel", "time_of_day": "night"},
-    ])
+    df = _make_metadata(
+        [{"weather": "clear", "scene": "highway", "time_of_day": "day"} for _ in range(20)]
+        + [
+            {"weather": "foggy", "scene": "tunnel", "time_of_day": "night"},
+        ]
+    )
     table = compute_coverage(df)
     summary = coverage_summary(table)
     assert summary["adequate"] == 1

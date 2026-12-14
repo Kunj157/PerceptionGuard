@@ -1,0 +1,13 @@
+# Tests, lint, type checks and audits. Does not include torch: tests replace the model.
+-r dashboard.in
+pyyaml
+numpy
+huggingface_hub
+pytest
+pytest-cov
+pycocotools
+ruff
+mypy
+pandas-stubs
+types-PyYAML
+pip-audit

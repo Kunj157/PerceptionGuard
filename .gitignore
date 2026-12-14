@@ -9,6 +9,7 @@
 *.engine
 *.torchscript
 *.sqlite3
+gate_result.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -228,3 +229,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# IDE config
+.agents/
+.claude/

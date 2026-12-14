@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from src.scenario_tagger import build_metadata, parse_label_file, save_metadata
 
@@ -86,8 +87,16 @@ def test_save_metadata_sqlite(tmp_path):
 
 def test_save_metadata_unsupported_format(tmp_path):
     df = pd.DataFrame()
-    try:
+    with pytest.raises(ValueError, match="Unsupported"):
         save_metadata(df, tmp_path / "meta.txt")
-        assert False, "Should have raised ValueError"
-    except ValueError:
-        pass
+
+
+def test_bdd_snowy_and_daytime_labels_are_kept(tmp_path):
+    label = {
+        "name": "x",
+        "attributes": {"weather": "snowy", "scene": "highway", "time of day": "daytime"},
+    }
+    (tmp_path / "x.json").write_text(json.dumps(label))
+    df = build_metadata(tmp_path)
+    assert df.iloc[0]["weather"] == "snowy"
+    assert df.iloc[0]["time_of_day"] == "day"

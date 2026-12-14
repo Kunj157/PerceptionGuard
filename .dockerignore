@@ -1,0 +1,5 @@
+# Only src/ and the dashboard lock are needed in the build context.
+*
+!src/
+!requirements/dashboard.txt
+**/__pycache__
