@@ -14,7 +14,7 @@ log = logging.getLogger(__name__)
 MODEL_URL = "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt"
 MODEL_SHA256 = "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
 CONF_THRESHOLD = 0.25
-IMAGE_SIZE = 640
+IMAGE_SIZE = 320
 
 
 def ensure_weights(path: Path, url: str = MODEL_URL, sha256: str = MODEL_SHA256) -> Path:
