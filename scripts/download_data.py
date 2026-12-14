@@ -2,8 +2,8 @@
 
 The ETH Zurich mirror (dl.cv.ethz.ch) is offline, so this script uses the
 `dgural/bdd100k` mirror (10,000 images in FiftyOne format) at a pinned revision.
-Images stay in data/ (gitignored). Do not commit them: BDD100K is licensed for
-non-commercial research use and may not be redistributed.
+Images stay in data/ (gitignored). Do not commit them: the BDD100K dataset has its
+own licence and the images may not be redistributed through this repository.
 
 Usage:
     python scripts/download_data.py                  # first 1500 images (sorted by name)

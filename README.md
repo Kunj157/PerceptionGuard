@@ -68,9 +68,10 @@ Current baseline: mAP@0.5 from 0.150 (clear / highway / night) to 0.426
 ## Data and licence
 
 BDD100K images and labels are not in this repository. CI and the scripts download them at run
-time from the public Hugging Face mirror `dgural/bdd100k` at a pinned revision. BDD100K is
-licensed for non-commercial research. Do not commit images or labels. Only image names and
-derived scores are committed.
+time from the public Hugging Face mirror `dgural/bdd100k` at a pinned revision. The BDD100K
+dataset has its own licence, separate from the BSD licence of its code; check it before any use
+beyond research. Do not commit images or labels. Only image names and derived scores are
+committed.
 
 ## Getting started
 
